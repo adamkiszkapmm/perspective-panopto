@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adam Kiszka: PMM Perspective, Panopto Corporate Segment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /*
+    PANOPTO BRAND VERSION — colors and type adapted to panopto.com's
+    public site: wintergreen/forest green primary, near-black ink,
+    white surfaces, clean sans-serif. Content facts unchanged from base.
+  */
+  :root{
+    --paper:#ffffff;
+    --surface:#ffffff;
+    --surface-2:#eef5f0;
+    --border:#dde5e0;
+    --ink:#12211a;
+    --ink-muted:#4c5c53;
+    --ink-dim:#93a49b;
+    --brass:#1f7a52;
+    --brass-light:#d9ede2;
+    --brass-text:#186540;
+    --brass-dim:rgba(31,122,82,0.10);
+    --pine:#0f3324;
+    --pine-text:#0e2e1e;
+    --pine-dim:rgba(15,51,36,0.08);
+    --shadow:0 1px 3px rgba(18,33,26,0.08), 0 1px 2px rgba(18,33,26,0.05);
+    --serif:'Inter', sans-serif;
+    --sans:'Inter', sans-serif;
+    --mono:'IBM Plex Mono', monospace;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .wrap{
+    max-width:940px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--brass-text);
+    margin:0 0 14px;
+  }
+  h2{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:clamp(28px,4vw,38px);
+    line-height:1.2;
+    margin:0 0 18px;
+    color:var(--ink);
+  }
+  .lede{
+    color:var(--ink-muted);
+    font-size:17px;
+    max-width:660px;
+    margin:0 0 36px;
+  }
+  section{
+    padding:84px 0;
+    border-bottom:1px solid var(--border);
+  }
+  section:last-of-type{ border-bottom:none; }
+
+  .reveal{
+    opacity:1;
+    transform:none;
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .reveal.pending{ opacity:0; transform:translateY(18px); }
+  .reveal.visible{ opacity:1; transform:translateY(0); }
+  @media (prefers-reduced-motion: reduce){
+    .reveal.pending{ opacity:1; transform:none; transition:none; }
+  }
+
+  /* ---------- hero ---------- */
+  header{
+    padding:92px 0 40px;
+    background:var(--surface);
+    border-bottom:1px solid var(--border);
+  }
+  header .eyebrow{ color:var(--ink-dim); }
+  h1{
+    font-family:var(--serif);
+    font-weight:700;
+    font-size:clamp(38px,6.5vw,60px);
+    line-height:1.05;
+    margin:0 0 18px;
+    letter-spacing:-0.01em;
+    color:var(--ink);
+  }
+  header .lede{
+    font-family:var(--sans);
+    font-style:normal;
+    font-weight:400;
+    font-size:clamp(18px,2.2vw,21px);
+    color:var(--ink-muted);
+    max-width:600px;
+    margin-bottom:0;
+  }
+
+  /* ---------- timeline signature ---------- */
+  .timeline-wrap{
+    margin-top:56px;
+    overflow-x:auto;
+    padding-bottom:8px;
+  }
+  .timeline-svg{ display:block; min-width:760px; width:100%; height:auto; }
+  .timeline-track{ stroke:var(--border); stroke-width:2; }
+  .timeline-dot{ fill:var(--surface); stroke:var(--brass); stroke-width:2.5; }
+  .timeline-dot.filled{ fill:var(--brass); }
+  .timeline-year{
+    font-family:var(--mono);
+    font-size:12px;
+    fill:var(--ink-dim);
+  }
+  .timeline-label{
+    font-family:var(--sans);
+    font-size:12.5px;
+    font-weight:600;
+    fill:var(--ink);
+  }
+  .timeline-sub{
+    font-family:var(--sans);
+    font-size:11.5px;
+    fill:var(--ink-muted);
+  }
+
+  /* ---------- stats ---------- */
+  .stats-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1px;
+    background:var(--border);
+    border:1px solid var(--border);
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+  }
+  .stat{ background:var(--surface); padding:26px 20px; }
+  .stat .num{
+    font-family:var(--mono);
+    font-weight:600;
+    font-size:clamp(19px,2.6vw,25px);
+    color:var(--brass-text);
+    margin-bottom:8px;
+    letter-spacing:-0.01em;
+  }
+  .stat .label{ font-size:13px; color:var(--ink-muted); line-height:1.5; }
+  @media (max-width:680px){ .stats-grid{ grid-template-columns:repeat(2,1fr); } }
+
+  /* ---------- two-sides cards ---------- */
+  .sides-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+  }
+  @media (max-width:760px){ .sides-grid{ grid-template-columns:1fr; } }
+  .side-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:28px;
+    box-shadow:var(--shadow);
+  }
+  .side-card .years{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.1em;
+    color:var(--brass-text);
+    margin-bottom:6px;
+  }
+  .side-card h3{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:21px;
+    margin:0 0 14px;
+    color:var(--ink);
+  }
+  .side-card ul{ margin:0; padding-left:20px; }
+  .side-card li{ margin-bottom:10px; color:var(--ink); font-size:14.5px; }
+  .side-card li:last-child{ margin-bottom:0; }
+
+  /* ---------- tabs ---------- */
+  .tabs{ display:flex; flex-wrap:wrap; gap:10px; margin-bottom:22px; }
+  .tab-btn{
+    font-family:var(--mono);
+    font-size:13px;
+    letter-spacing:0.06em;
+    background:var(--surface);
+    border:1px solid var(--border);
+    color:var(--ink-muted);
+    padding:11px 22px;
+    border-radius:9px;
+    cursor:pointer;
+    transition:all .2s ease;
+  }
+  .tab-btn:hover{ color:var(--ink); }
+  .tab-btn.active{
+    background:var(--brass-dim);
+    border-color:var(--brass);
+    color:var(--brass-text);
+  }
+  .tab-btn:focus-visible{ outline:2px solid var(--pine); outline-offset:2px; }
+  .tab-panel{
+    display:none;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:28px 32px;
+    box-shadow:var(--shadow);
+  }
+  .tab-panel.active{ display:block; animation:fadein .35s ease; }
+  @keyframes fadein{ from{ opacity:0; } to{ opacity:1; } }
+  .tab-panel h3{
+    font-family:var(--mono);
+    font-size:13px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--brass-text);
+    margin:0 0 16px;
+  }
+  .tab-panel ul{ margin:0; padding-left:22px; }
+  .tab-panel li{ margin-bottom:10px; color:var(--ink); }
+  .tab-panel li:last-child{ margin-bottom:0; }
+  .tab-panel p{ margin:0 0 12px; color:var(--ink); }
+  .tab-panel p:last-child{ margin-bottom:0; }
+
+  .callout{
+    margin-top:24px;
+    border:1px solid var(--pine-dim);
+    background:var(--pine-dim);
+    border-radius:12px;
+    padding:22px 26px;
+  }
+  .callout p{ margin:0; color:var(--ink); font-size:15px; }
+  .callout .tag{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--pine-text);
+    margin-bottom:10px;
+    display:block;
+  }
+
+  /* ---------- proof row ---------- */
+  .proof-row{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:1px;
+    background:var(--border);
+    border:1px solid var(--border);
+    border-radius:12px;
+    overflow:hidden;
+    margin-top:14px;
+    box-shadow:var(--shadow);
+  }
+  .proof-card{ background:var(--surface); padding:22px; }
+  .proof-card .proof-title{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--brass-text);
+    margin-bottom:8px;
+  }
+  .proof-card p{ margin:0; font-size:14px; color:var(--ink-muted); }
+  @media (max-width:760px){ .proof-row{ grid-template-columns:1fr; } }
+
+  /* ---------- awards ---------- */
+  .awards-list{
+    list-style:none;
+    margin:0;
+    padding:0;
+    display:flex;
+    flex-direction:column;
+    gap:1px;
+    background:var(--border);
+    border:1px solid var(--border);
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+  }
+  .awards-list li{
+    background:var(--surface);
+    padding:18px 24px;
+    display:flex;
+    align-items:baseline;
+    gap:18px;
+  }
+  .awards-list .year{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--brass-text);
+    min-width:52px;
+  }
+  .awards-list .desc{ font-size:14.5px; color:var(--ink); }
+
+  /* ---------- artifact cards ---------- */
+  .article-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+  }
+  @media (max-width:760px){ .article-grid{ grid-template-columns:1fr; } }
+  .article-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:24px;
+    display:flex;
+    flex-direction:column;
+    box-shadow:var(--shadow);
+    text-decoration:none;
+    transition:border-color .2s ease;
+    height:100%;
+  }
+  .article-card:hover{ border-color:var(--brass); }
+  .article-tag{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--brass-text);
+    margin:0 0 12px;
+  }
+  .article-desc{ font-size:14.5px; color:var(--ink-muted); margin:0 0 20px; flex:1; }
+  .article-link{ font-family:var(--mono); font-size:12px; color:var(--pine-text); letter-spacing:0.08em; }
+
+  /* ---------- testimonials ---------- */
+  .quote-grid{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  @media (max-width:760px){ .quote-grid{ grid-template-columns:1fr; } }
+  .quote-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:24px;
+    display:flex;
+    flex-direction:column;
+    box-shadow:var(--shadow);
+  }
+  .quote-text{
+    color:var(--ink-muted);
+    font-size:14.5px;
+    margin:0 0 16px;
+    display:-webkit-box;
+    -webkit-line-clamp:6;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+  }
+  .quote-text.expanded{ -webkit-line-clamp:unset; overflow:visible; }
+  .quote-text p{ margin:0 0 12px; }
+  .quote-text p:last-child{ margin-bottom:0; }
+  .quote-toggle{
+    align-self:flex-start;
+    background:none;
+    border:none;
+    color:var(--pine-text);
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    cursor:pointer;
+    padding:0;
+    margin-bottom:16px;
+  }
+  .quote-attr{ margin-top:auto; border-top:1px solid var(--border); padding-top:14px; }
+  .quote-attr .name{ font-weight:600; font-size:14px; color:var(--ink); }
+  .quote-attr .role{ font-size:13px; color:var(--ink-dim); margin-top:2px; }
+  .source-note{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--ink-dim);
+    margin-top:20px;
+    letter-spacing:0.04em;
+  }
+
+  /* ---------- footer ---------- */
+  footer{
+    padding:60px 0 92px;
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+  }
+  footer .name{ font-family:var(--serif); font-weight:600; font-size:20px; }
+  footer .role{ color:var(--ink-muted); font-size:14px; }
+  footer a{ color:var(--pine-text); text-decoration:none; }
+  footer a:hover{ text-decoration:underline; }
+  footer .built-note{
+    margin-top:26px;
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--ink-dim);
+    letter-spacing:0.04em;
+  }
+</style>
+</head>
+<body>
+
+<header class="reveal">
+  <div class="wrap">
+    <p class="eyebrow">Product Marketing Manager &middot; PMM Perspective on Panopto's Corporate Segment</p>
+    <h1>Adam Kiszka</h1>
+    <p class="lede">Nearly 20 years in higher education EdTech and publishing. A rare combination of inside and field sales experience carrying a quota before making an intentional pivot into product marketing, then seven years building the go-to-market strategy, positioning, and enablement that helps sales teams win. That arc creates deep empathy for how buyers think and what sellers need to close, the same instinct a Corporate PMM role at Panopto asks for on a new set of buyers.</p>
+
+    <div class="stats-grid" style="margin-top:48px;">
+      <div class="stat">
+        <div class="num">~20 yrs</div>
+        <div class="label">Higher education EdTech and publishing experience</div>
+      </div>
+      <div class="stat">
+        <div class="num">$50M+</div>
+        <div class="label">Peak individual portfolio scope, based on performance</div>
+      </div>
+      <div class="stat">
+        <div class="num">7 yrs</div>
+        <div class="label">Product Marketing Manager owning go-to-market strategy</div>
+      </div>
+      <div class="stat">
+        <div class="num">$0 &rarr; $500K &rarr; $1M+</div>
+        <div class="label">Anatomy &amp; Physiology platform: $500K achieved during my tenure, since scaled to $1M+ on the GTM foundation I built</div>
+      </div>
+    </div>
+
+    <div class="timeline-wrap" style="margin-top:40px;">
+      <h2 style="margin-bottom:20px;">Awards &amp; Recognition</h2>
+      <ul class="awards-list">
+        <li>
+          <span class="year">2025</span>
+          <span class="desc">Product Team of the Year, for highest revenue growth. Aufmann, Discovering Mathematics: A Quantitative Reasoning Approach, 2e, increased 106% over the previous edition.</span>
+        </li>
+        <li>
+          <span class="year">2024</span>
+          <span class="desc">Co-led Top-Rated Product Sales Training Session at national sales meeting, recognized for highest-impact enablement content.</span>
+        </li>
+        <li>
+          <span class="year">2013</span>
+          <span class="desc">Cengage Rookie of the Year, Math &amp; Science, East Coast, at 104% to goal, $1,653,762 in revenue.</span>
+        </li>
+        <li>
+          <span class="year">2009</span>
+          <span class="desc">Macmillan Rookie of the Year, at 119.43% of goal, $3,431,062 in revenue.</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="reveal" style="padding-top:56px;">
+    <p class="eyebrow">Two sides of the same table</p>
+    <h2>Inside sales, field sales, then product marketing</h2>
+    <p class="lede">Experience carrying a quota built an instinct and empathy for what buyers and sales teams need. Seven years in product marketing turned that instinct into positioning, enablement, and go-to-market strategy.</p>
+
+    <div class="sides-grid">
+      <div class="side-card">
+        <div class="years">2007 &ndash; 2019</div>
+        <h3>Field &amp; Inside Sales</h3>
+        <ul>
+          <li>Macmillan Publishers (Bedford, Freeman and Worth): Sales Support Associate, then Inside Sales Representative managing a territory of 150+ colleges.</li>
+          <li>2009 Macmillan Rookie of the Year at 119.43% of goal, $3.4M in revenue.</li>
+          <li>Cengage Field Account Executive managing one of the largest revenue-generating territories in the Northeast, roughly $3M across 12 colleges.</li>
+          <li>2013 Cengage Rookie of the Year, Math &amp; Science, East Coast, at 104% to goal.</li>
+          <li>FY19 full-year: 238% of new business goal during the transition to a digital subscription model.</li>
+        </ul>
+      </div>
+      <div class="side-card">
+        <div class="years">2019 &ndash; 2026</div>
+        <h3>Product Marketing Manager</h3>
+        <ul>
+          <li>Progressively expanded scope at Cengage, trusted to lead go-to-market across Business, Math, and Science product lines based on performance.</li>
+          <li>Individual portfolio scope ranged from $7.9M to $50M+.</li>
+          <li>Led the Anatomy &amp; Physiology first-edition launch from $0 to $500K, since scaled to $1M+ annually.</li>
+          <li>Led the Statistical Analysis and Learning Tool (SALT) to market, contributing to 21% growth in its product line.</li>
+          <li>2025 Product Team of the Year for highest revenue growth, 106% over the previous edition.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <p class="eyebrow">Featured GTM launch: Anatomy &amp; Physiology Platform</p>
+    <h2>Problem, approach, outcome</h2>
+    <p class="lede">A first-edition launch into a discipline where Cengage had zero presence and faculty were loyal to entrenched competitors. This is the case study I lead with, because it required building a go-to-market foundation from nothing and it kept compounding after I moved on.</p>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="problem">The Problem</button>
+      <button class="tab-btn" data-tab="approach">The Approach</button>
+      <button class="tab-btn" data-tab="outcome">The Outcome</button>
+    </div>
+
+    <div class="tab-panel active" data-tab="problem">
+      <ul>
+        <li>Zero Cengage presence in Anatomy &amp; Physiology (A&amp;P). This was a first-edition launch into a market with no brand awareness.</li>
+        <li>Faculty were deeply loyal to entrenched competitors with decades of classroom trust.</li>
+        <li>Skeptical buyers required proof of credibility before considering a switch.</li>
+        <li>No established GTM infrastructure: no playbook, no sales enablement, no positioning framework.</li>
+      </ul>
+    </div>
+    <div class="tab-panel" data-tab="approach">
+      <ul>
+        <li>Built the GTM foundation from scratch: positioning, messaging, differentiation, and competitive framing.</li>
+        <li>Secured a partnership with HAPS, the Human Anatomy &amp; Physiology Society, to establish peer-level faculty credibility.</li>
+        <li>Ran a full launch motion: author webinars, author blogs, a landing page, email campaigns, and targeted sales enablement, including personas, demo guides, and competitive differentiators.</li>
+        <li>Coordinated execution across Marketing, Campaigns, Product, Learning &amp; Development, and Sales.</li>
+        <li>Stayed close to the field, getting on sales calls with buyers to surface objections, inform the roadmap, and improve enablement in real time.</li>
+      </ul>
+    </div>
+    <div class="tab-panel" data-tab="outcome">
+      <ul>
+        <li>Grew from $0 to $500K on the GTM foundation I built, now scaled to $1M+ in annual revenue.</li>
+        <li>166% YoY growth in Year 1.</li>
+        <li>107% YoY growth in Year 2.</li>
+        <li>196% YoY growth in Year 3.</li>
+        <li>Three consecutive years of 100%+ growth, sustained momentum rather than a launch spike.</li>
+      </ul>
+    </div>
+
+    <div class="callout">
+      <span class="tag">Panopto connection</span>
+      <p>My market has been higher education, not enterprise Operations, Safety, or Compliance teams, so I&rsquo;m not going to pretend I&rsquo;ve sold into that buyer before. What I bring is the pattern: a skeptical, entrenched buyer, no existing brand credibility, and a mandate to build the positioning, proof, and enablement from zero. That is the exact shape of problem the A&amp;P launch solved, and it is the muscle I&rsquo;d put to work learning Panopto&rsquo;s corporate buyer fast.</p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <p class="eyebrow">Real artifacts from the launch</p>
+    <h2>Seeing the work in action</h2>
+    <p class="lede">The A&amp;P and SALT launches were not just strategy on paper. Here are the pieces that came directly out of them.</p>
+
+    <div class="article-grid">
+      <a class="article-card" href="https://www.cengage.com/anatomy-physiology-intro/" target="_blank" rel="noopener">
+        <p class="article-tag">Landing Page</p>
+        <p class="article-desc">The Anatomy &amp; Physiology product page, built to establish credibility with a skeptical, faculty-first audience.</p>
+        <span class="article-link">View &rarr;</span>
+      </a>
+      <a class="article-card" href="https://webassign.com/salt/" target="_blank" rel="noopener">
+        <p class="article-tag">Landing Page</p>
+        <p class="article-desc">The Statistical Analysis and Learning Tool (SALT) product page from the launch that contributed to 21% growth in its product line.</p>
+        <span class="article-link">View &rarr;</span>
+      </a>
+      <a class="article-card" href="https://blog.cengage.com/how-faculty-and-student-input-shaped-cos-anatomy-physiology-1e-infographic/" target="_blank" rel="noopener">
+        <p class="article-tag">Infographic</p>
+        <p class="article-desc">Faculty &amp; Student Input Infographic: the full collaborative journey of faculty and student voices in research and development.</p>
+        <span class="article-link">View &rarr;</span>
+      </a>
+      <a class="article-card" href="https://blog.cengage.com/a-heart-to-heart-with-new-ap-author-liz-co/" target="_blank" rel="noopener">
+        <p class="article-tag">Author Blog</p>
+        <p class="article-desc">Meet the Author, Liz Co: a conversation with the A&amp;P author whose voice anchored the launch and brought faculty trust with it.</p>
+        <span class="article-link">View &rarr;</span>
+      </a>
+      <a class="article-card" href="https://blog.cengage.com/dissecting-dr-liz-cos-teaching-motivation-and-philosophy/" target="_blank" rel="noopener">
+        <p class="article-tag">Author Blog</p>
+        <p class="article-desc">Liz Co&rsquo;s Teaching Philosophy: the pedagogical thinking behind the product&rsquo;s inclusive approach to anatomy and physiology.</p>
+        <span class="article-link">View &rarr;</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <p class="eyebrow">How I orchestrate cross-functional GTM</p>
+    <h2>Product marketing as the connective tissue</h2>
+    <p class="lede">No direct authority over any of these teams, full accountability for outcomes. Here is how I connect with each function to move a launch or a portfolio forward.</p>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="product">Product</button>
+      <button class="tab-btn" data-tab="leadership">Leadership</button>
+      <button class="tab-btn" data-tab="campaigns">Campaigns &amp; Demand Gen</button>
+      <button class="tab-btn" data-tab="sales">Sales &amp; Customer Success</button>
+      <button class="tab-btn" data-tab="ld">Learning &amp; Development, Research</button>
+    </div>
+
+    <div class="tab-panel active" data-tab="product">
+      <h3>Product</h3>
+      <p>Translate market and customer feedback into roadmap input. During the A&amp;P launch, feedback surfaced a critical gap in physiology and lab content; my Product Manager and I brought that signal consistently to Leadership, framed as a strategic market need, which contributed to Cengage acquiring Visible Body to close the gap.</p>
+    </div>
+    <div class="tab-panel" data-tab="leadership">
+      <h3>Leadership</h3>
+      <p>Bring revenue and pipeline visibility into the conversation, tracking win rates and win/loss trends to inform where GTM investment should go next, and translating market dynamics into recommendations leaders can act on.</p>
+    </div>
+    <div class="tab-panel" data-tab="campaigns">
+      <h3>Campaigns &amp; Demand Gen</h3>
+      <p>Partner on messaging, content, and event strategy, translating positioning into the campaigns and landing pages that actually reach faculty and institutions.</p>
+    </div>
+    <div class="tab-panel" data-tab="sales">
+      <h3>Sales &amp; Customer Success</h3>
+      <p>Build playbooks, battlecards, demo guides, and training, then stay close to the field: strategy calls and direct participation in calls. During the SALT launch, that feedback loop drove 21% product line growth.</p>
+    </div>
+    <div class="tab-panel" data-tab="ld">
+      <h3>Learning &amp; Development, Research</h3>
+      <p>Develop enablement programs and training delivered through live, webinar, and recorded formats, and partner with Research to surface evidence that fuels success stories, white papers, and infographics.</p>
+    </div>
+
+    <p class="eyebrow" style="margin-top:32px;">Proof points</p>
+    <div class="proof-row">
+      <div class="proof-card">
+        <div class="proof-title">A&amp;P launch</div>
+        <p>$500K in annual revenue with three consecutive years of 100%+ growth, since scaled to $1M+ annually.</p>
+      </div>
+      <div class="proof-card">
+        <div class="proof-title">SALT launch</div>
+        <p>21% product line growth through cross-functional collaboration and field-close enablement.</p>
+      </div>
+      <div class="proof-card">
+        <div class="proof-title">2025 Product Team of the Year</div>
+        <p>Awarded for highest revenue growth. Discovering Mathematics, 2e, increased 106% over the previous edition.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <p class="eyebrow">Why this role, why now</p>
+    <h2>Why Panopto</h2>
+    <p class="lede">Being direct about fit: my career has been higher education EdTech, not corporate Operations, Safety, or Compliance markets. Here is the honest case for why that background still transfers.</p>
+
+    <div class="sides-grid">
+      <div class="side-card">
+        <div class="years">The role</div>
+        <h3>Category depth, not category breadth</h3>
+        <ul>
+          <li>The job is to become the most knowledgeable person in the building on one buyer, then feed that expertise outward. That is exactly what I did with A&amp;P: no prior Cengage presence in the category, no playbook, and a mandate to build positioning, personas, and enablement from scratch.</li>
+          <li>I balanced that strategic work with hands-on content: landing pages, blogs, email campaigns, and a preview guide, the same mix of strategy and execution this role asks for.</li>
+        </ul>
+      </div>
+      <div class="side-card">
+        <div class="years">The buyer</div>
+        <h3>A new buyer, a familiar pattern</h3>
+        <ul>
+          <li>I have not sold to Operations, Safety, or Compliance leaders. What I have done repeatedly is decode a buyer who is skeptical, entrenched with an incumbent, and accountable for a real outcome, then translate that into messaging sales can use immediately.</li>
+          <li>Six years carrying a quota before the pivot into product marketing means I know what it feels like to be the one in the room defending the pitch, which is why I build enablement sellers actually use.</li>
+        </ul>
+      </div>
+      <div class="side-card">
+        <div class="years">The content muscle</div>
+        <h3>Knowledge that has to travel</h3>
+        <ul>
+          <li>The HAPS webinar series and A&amp;P training sessions were built to establish third-party credibility and transfer knowledge to a live audience, not far from the video-based knowledge sharing Panopto's platform is built to scale.</li>
+          <li>I migrated enablement content across 20+ product lines into Highspot within a compressed deadline using AI, real experience organizing and operationalizing a large library of sales and training content.</li>
+        </ul>
+      </div>
+      <div class="side-card">
+        <div class="years">The trajectory</div>
+        <h3>An intentional pivot, again</h3>
+        <ul>
+          <li>Moving from field sales into product marketing was a deliberate bet that empathy for the buyer would make me a better marketer. Moving from higher ed into enterprise corporate learning is the same kind of bet, made for the same reason.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <p class="eyebrow">From the people I worked with</p>
+    <h2>What cross-functional partners say</h2>
+
+    <div class="quote-grid">
+      <div class="quote-card">
+        <div class="quote-text">
+          <p>I had the opportunity to work closely with Adam during his time on our Biology product team, and his impact was felt across every major initiative he touched. He played a central role in our A&amp;P planning and the first-edition product launch, bringing clarity, structure, and momentum to complex projects.</p>
+          <p>One of his standout strengths is his ability to take highly technical or nuanced concepts and translate them into clear, compelling messaging that sales teams can immediately use. He helped bridge the gap between product and GTM execution, making a measurable difference in our revenue and market share.</p>
+          <p>He is also one of the hardest-working and most dependable people I have collaborated with. His instincts for product marketing, including positioning, value articulation, and customer-centric mentality, will be a valuable asset to any organization.</p>
+          <p>Any team would be fortunate to have Adam&rsquo;s skill set and level of dedication.</p>
+        </div>
+        <button class="quote-toggle">Read more</button>
+        <div class="quote-attr">
+          <div class="name">Diana Baniak</div>
+          <div class="role">Senior Product Manager, Cengage &middot; A&amp;P launch</div>
+        </div>
+      </div>
+
+      <div class="quote-card">
+        <div class="quote-text">
+          <p>Adam was the product marketing manager who brought my first edition textbook to market. He was incredible to work with, kind, personable, detail-oriented, and tireless. As an author, it is a crazy thing to put your book in someone else&rsquo;s hands, but Adam took it and ran with it on the national stage.</p>
+          <p>He did an exceptional job translating complex academic content into compelling, accessible messaging that account executives could use in the field. He had a remarkable handle on both student and instructor needs, holding dynamic conversations with instructors in the field.</p>
+          <p>What particularly stood out to me was Adam&rsquo;s data-driven decision making. He knew intuitively which opportunities were right for the book, streamlining my efforts as the author toward the events that were high impact. I enthusiastically recommend him to any organization looking for a skilled and insightful product marketing leader.</p>
+        </div>
+        <button class="quote-toggle">Read more</button>
+        <div class="quote-attr">
+          <div class="name">Elizabeth (Liz) Co</div>
+          <div class="role">Author &amp; Senior Lecturer, Boston University &middot; A&amp;P launch</div>
+        </div>
+      </div>
+
+      <div class="quote-card">
+        <div class="quote-text">
+          <p>I had the pleasure of working alongside Adam for several years when he was the Product Marketing Manager for my product team. He was a key collaborator on what was easily the highest performing team I have ever been a part of.</p>
+          <p>Adam&rsquo;s background in sales imbues him with a natural talent for understanding and engaging customers, ensuring their voices are not only heard but also integral in shaping market messaging. His leadership in orchestrating the go-to-market strategy for a major software release for students was pivotal in its success, contributing to 21% growth in our product line.</p>
+          <p>What truly sets Adam apart is his versatility. He embodies the archetype of a &ldquo;V-shaped player,&rdquo; excelling in his role while consistently stepping up to support others within the team. His work ethic is unmatched.</p>
+          <p>Working with Adam was not only professionally rewarding but also personally enjoyable. I hope to work with him again in the future.</p>
+        </div>
+        <button class="quote-toggle">Read more</button>
+        <div class="quote-attr">
+          <div class="name">Andy Trus</div>
+          <div class="role">Product Manager, Cengage &middot; Statistics SALT launch</div>
+        </div>
+      </div>
+
+      <div class="quote-card">
+        <div class="quote-text">
+          <p>I had the pleasure of working with Adam on both new-hire onboarding and the launch of new Higher Ed sales programs. Adam is an exceptionally detail-oriented marketing manager who consistently creates practical, high-impact tools that empower sellers. His work helps sales teams sharpen their questioning strategies, clearly position product value, and support customers throughout the entire journey.</p>
+          <p>Adam played a key role in onboarding training and has a real talent for positioning solutions in a way that resonates with everyone, even generalists managing large and complex portfolios. He is highly responsive, collaborative, and always willing to go the extra mile. During our sales program launches, Adam was instrumental in bringing the marketing team into Salesforce and defining a clear framework for effective collaboration between sales, marketing, and product teams.</p>
+          <p>I truly enjoyed working with Adam and would enthusiastically recommend him.</p>
+        </div>
+        <button class="quote-toggle">Read more</button>
+        <div class="quote-attr">
+          <div class="name">Christie Decker</div>
+          <div class="role">Director of Sales Programs, Cengage</div>
+        </div>
+      </div>
+
+      <div class="quote-card">
+        <div class="quote-text">
+          <p>I had the opportunity to work with Adam as a cross-functional colleague and came away consistently impressed.</p>
+          <p>What stood out to me most was Adam&rsquo;s ability to build genuine product and market expertise across different portfolios over time, no small feat in a fast-moving environment. His background in sales gave him a distinct edge as a Product Marketing Manager: he understood customers not just in theory, but from having been in the trenches with them.</p>
+          <p>That customer fluency was evident to everyone around him. And perhaps the best testament to his effectiveness was how the product managers he worked with talked about him, they loved partnering with him, which says a lot about his collaborative instincts and the trust he earned.</p>
+          <p>Adam is the kind of person who quietly builds credibility through consistency and genuine expertise. Any team would be lucky to have him.</p>
+        </div>
+        <button class="quote-toggle">Read more</button>
+        <div class="quote-attr">
+          <div class="name">Janet del Mundo</div>
+          <div class="role">Director of Acquisition Marketing, Cengage</div>
+        </div>
+      </div>
+
+      <div class="quote-card">
+        <div class="quote-text">
+          <p>I have had the opportunity to work closely with Adam for the better part of a decade, and if asked to choose a single word that best describes what I believe he brings to the table, that word would be versatility. Whether it is launching a new product into a new market, growing share for a mid-level performer, or defending a leading product in a highly competitive market, Adam has the versatility to rise to any occasion and emerge successful.</p>
+          <p>He analyzes the uniqueness of each challenge at hand and leverages customized strategies to achieve the goal. A strong team performer and a successful individual contributor, Adam has a proven ability to outperform expectations and a marked determination to drive growth.</p>
+        </div>
+        <button class="quote-toggle">Read more</button>
+        <div class="quote-attr">
+          <div class="name">Mark Santee</div>
+          <div class="role">Vice President of Product Management, Cengage</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-note">All quotes sourced from LinkedIn recommendations.</p>
+  </section>
+
+  <footer class="reveal">
+    <div class="name">Adam Kiszka</div>
+    <div class="role">Product Marketing Manager &middot; <a href="https://www.linkedin.com/in/adamkiszka" target="_blank" rel="noopener">linkedin.com/in/adamkiszka</a></div>
+    <div class="built-note">Built with Claude. Customized for Panopto, Corporate PMM.</div>
+  </footer>
+
+</div>
+
+<script>
+  // Tabs, scoped per section so multiple tab groups on one page do not collide.
+  document.querySelectorAll('section').forEach(section => {
+    const tabButtons = section.querySelectorAll('.tab-btn');
+    const tabPanels = section.querySelectorAll('.tab-panel');
+    if (!tabButtons.length) return;
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tab = btn.dataset.tab;
+        tabButtons.forEach(b => b.classList.toggle('active', b === btn));
+        tabPanels.forEach(p => p.classList.toggle('active', p.dataset.tab === tab));
+      });
+    });
+  });
+
+  // Testimonial expand and collapse
+  document.querySelectorAll('.quote-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const text = btn.previousElementSibling;
+      const expanded = text.classList.toggle('expanded');
+      btn.textContent = expanded ? 'Show less' : 'Read more';
+    });
+  });
+
+  // Scroll reveal, progressive enhancement
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window){
+    revealEls.forEach(el => el.classList.add('pending'));
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting){
+          entry.target.classList.remove('pending');
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    revealEls.forEach(el => observer.observe(el));
+  }
+</script>
+
+</body>
+</html>
